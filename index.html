@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="五色龙巢" />
+  <meta name="description" content="莫尔维克斯的五色龙巢 · D&D 5e 移动端跑团伴侣：5级小型三首双心五色龙状态面板、智能战技掷骰器、4阶巨龙宝库与龙王军团管理。" />
+  <title>莫尔维克斯的五色龙巢 · D&D 5e 跑团伴侣</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-head="black">
+  <div class="app-shell" id="app-shell">
+    <!-- Top Lair Header -->
+    <header class="lair-header" role="banner">
+      <div class="brand-group">
+        <img src="./assets/icon.svg" alt="莫尔维克斯的五色龙巢徽记" class="brand-crest" width="38" height="38" />
+        <div class="brand-titles">
+          <h1>莫尔维克斯的五色龙巢</h1>
+          <div class="brand-subtitle">
+            <span class="head-dot" aria-hidden="true"></span>
+            <span id="header-head-status">左黑龙主导 · D&amp;D 5e 跑团伴侣</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-badge" id="header-day-badge" aria-live="polite">
+        <span class="day-badge-num" id="header-day-text">第 14 天</span>
+        <span class="day-badge-time" id="header-time-text">傍晚 17:30</span>
+      </div>
+    </header>
+
+    <!-- Main 4-Tab Content Container -->
+    <main id="main-content" role="main">
+      <section id="tab-panel" class="tab-panel active" aria-label="三首面板"></section>
+      <section id="tab-dice" class="tab-panel" aria-label="智能掷骰"></section>
+      <section id="tab-lair" class="tab-panel" aria-label="龙巢与军团"></section>
+      <section id="tab-spells" class="tab-panel" aria-label="法术与背包"></section>
+    </main>
+  </div>
+
+  <!-- Fixed Thumb-Friendly Bottom Navigation -->
+  <nav class="bottom-nav" role="navigation" aria-label="主导航">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" id="nav-btn-panel" data-tab="panel" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3L4 7v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>三首面板</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-btn-dice" data-tab="dice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+          <polyline points="12 22 12 12"/>
+          <polyline points="21 7 12 12 3 7"/>
+        </svg>
+        <span>智能掷骰</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-btn-lair" data-tab="lair">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 20h18"/>
+          <path d="M5 20V9l7-5 7 5v11"/>
+          <path d="M9 20v-5h6v5"/>
+        </svg>
+        <span>龙巢与军团</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-btn-spells" data-tab="spells">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M12 7v6"/>
+          <path d="M9 10h6"/>
+        </svg>
+        <span>法术与背包</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Feedback Bar -->
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite">
+    <span class="toast-msg" id="toast-msg"></span>
+    <button type="button" class="toast-undo" id="toast-undo-btn" hidden>撤销</button>
+  </div>
+
+  <!-- Bottom Sheet Modal (JSON Import/Export & Reset Confirmation) -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <input type="file" id="json-file-input" accept="application/json,.json" hidden />
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

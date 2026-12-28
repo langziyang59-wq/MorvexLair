@@ -1,0 +1,20 @@
+{
+  "name": "莫尔维克斯的五色龙巢 · D&D 5e 跑团伴侣",
+  "short_name": "五色龙巢",
+  "description": "莫尔维克斯（5级小型三首双心五色龙）专属 D&D 5e 移动端跑团状态、智能掷骰、龙巢宝库与军团管理伴侣",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
