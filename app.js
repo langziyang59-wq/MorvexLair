@@ -128,6 +128,34 @@
             ...fallback.ui.openSpellSchools,
             ...((parsed.ui && parsed.ui.openSpellSchools) || {})
           }
+        },
+        strategicMap: {
+          ...fallback.strategicMap,
+          ...(parsed.strategicMap || {}),
+          layers: {
+            continent: {
+              ...fallback.strategicMap.layers.continent,
+              ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.continent) || {}),
+              token: {
+                ...fallback.strategicMap.layers.continent.token,
+                ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.continent && parsed.strategicMap.layers.continent.token) || {})
+              },
+              landmarkNotes: {
+                ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.continent && parsed.strategicMap.layers.continent.landmarkNotes) || {})
+              }
+            },
+            local: {
+              ...fallback.strategicMap.layers.local,
+              ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.local) || {}),
+              token: {
+                ...fallback.strategicMap.layers.local.token,
+                ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.local && parsed.strategicMap.layers.local.token) || {})
+              },
+              landmarkNotes: {
+                ...((parsed.strategicMap && parsed.strategicMap.layers && parsed.strategicMap.layers.local && parsed.strategicMap.layers.local.landmarkNotes) || {})
+              }
+            }
+          }
         }
       };
     } catch (err) {
@@ -236,6 +264,9 @@
     renderTabDice();
     renderTabLair();
     renderTabSpells();
+    if (window.MorvexMap && typeof window.MorvexMap.render === 'function') {
+      window.MorvexMap.render();
+    }
   }
 
   function renderTabPanel() {
@@ -2483,6 +2514,17 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+
+  window.MorvexApp = {
+    getState: () => state,
+    saveState,
+    captureUndo,
+    showToast,
+    openModal,
+    closeModal,
+    renderAll,
+    escapeHtml
+  };
 
   // Initial render
   saveState();

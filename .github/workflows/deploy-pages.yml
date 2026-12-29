@@ -28,7 +28,7 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p _site
-          cp index.html styles.css data.js app.js manifest.webmanifest sw.js _site/
+          cp index.html styles.css data.js map.js app.js manifest.webmanifest sw.js _site/
           cp -r assets _site/
           touch _site/.nojekyll
 

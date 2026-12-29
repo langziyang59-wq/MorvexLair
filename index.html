@@ -37,16 +37,17 @@
       </div>
     </header>
 
-    <!-- Main 4-Tab Content Container -->
+    <!-- Main 5-Tab Content Container -->
     <main id="main-content" role="main">
       <section id="tab-panel" class="tab-panel active" aria-label="三首面板"></section>
       <section id="tab-dice" class="tab-panel" aria-label="智能掷骰"></section>
       <section id="tab-lair" class="tab-panel" aria-label="龙巢与军团"></section>
       <section id="tab-spells" class="tab-panel" aria-label="法术与背包"></section>
+      <section id="tab-map" class="tab-panel" aria-label="战略地图"></section>
     </main>
   </div>
 
-  <!-- Fixed Thumb-Friendly Bottom Navigation -->
+  <!-- Fixed Thumb-Friendly Bottom Navigation (5 Tabs) -->
   <nav class="bottom-nav" role="navigation" aria-label="主导航">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-tab active" id="nav-btn-panel" data-tab="panel" aria-current="page">
@@ -70,7 +71,7 @@
           <path d="M5 20V9l7-5 7 5v11"/>
           <path d="M9 20v-5h6v5"/>
         </svg>
-        <span>龙巢与军团</span>
+        <span>龙巢军团</span>
       </button>
       <button type="button" class="nav-tab" id="nav-btn-spells" data-tab="spells">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -79,7 +80,14 @@
           <path d="M12 7v6"/>
           <path d="M9 10h6"/>
         </svg>
-        <span>法术与背包</span>
+        <span>法术背包</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-btn-map" data-tab="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>战略地图</span>
       </button>
     </div>
   </nav>
@@ -90,7 +98,7 @@
     <button type="button" class="toast-undo" id="toast-undo-btn" hidden>撤销</button>
   </div>
 
-  <!-- Bottom Sheet Modal (JSON Import/Export & Reset Confirmation) -->
+  <!-- Bottom Sheet Modal (JSON Import/Export, Landmark Scroll & Annotations) -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet" id="modal-sheet"></div>
   </div>
@@ -98,6 +106,7 @@
   <input type="file" id="json-file-input" accept="application/json,.json" hidden />
 
   <script src="./data.js"></script>
+  <script src="./map.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

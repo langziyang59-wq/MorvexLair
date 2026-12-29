@@ -667,6 +667,257 @@ window.createInitialState = function createInitialState() {
         blue: true,
         green: true
       }
+    },
+    strategicMap: {
+      activeLayer: 'local', // 'continent' | 'local'
+      toolMode: 'pan', // 'pan' | 'draw' | 'pin' | 'erase'
+      inkColor: '#dc2626', // '#1c1917' | '#dc2626' | '#0284c7' | '#15803d' | '#d97706'
+      strokeWidth: 5, // 2.5 | 5 | 8.5
+      dashedLine: false,
+      pinIcon: '📌',
+      showHexGrid: true,
+      showAnnotations: true,
+      layers: {
+        continent: {
+          token: { x: 565, y: 718 },
+          home: { x: 565, y: 718 },
+          strokes: [],
+          pins: [],
+          landmarkNotes: {}
+        },
+        local: {
+          token: { x: 710, y: 536 },
+          home: { x: 710, y: 536 },
+          strokes: [],
+          pins: [],
+          landmarkNotes: {}
+        }
+      }
     }
   };
+};
+
+window.STRATEGIC_MAP_LANDMARKS = {
+  continent: [
+    {
+      id: 'frostfang',
+      name: '霜牙雪原与冰冠山脉',
+      shortName: '霜牙雪原·冰冠山脉',
+      region: '极北冻土',
+      x: 495,
+      y: 205,
+      iconType: 'ice_peak',
+      badge: '白龙栖息带 · 极寒冻土',
+      badgeColor: '#0369a1',
+      summary: '横亘埃尔多利亚极北的终年暴雪山系与永冻苔原。古老白龙氏族盘踞于万仞冰裂与霜晶洞窟之间，亦是莫尔维克斯白龙霜骨硬鳞血脉的远古源流。'
+    },
+    {
+      id: 'ember_rift',
+      name: '烬火裂谷与活火山群',
+      shortName: '烬火裂谷·活火山群',
+      region: '西境熔岩荒原',
+      x: 205,
+      y: 455,
+      iconType: 'volcano',
+      badge: '红龙祖地 · 熔岩荒原',
+      badgeColor: '#b91c1c',
+      summary: '大地撕裂形成的连绵活火山带与硫磺火海。暴虐傲慢的红龙领主在此筑起黄金熔炉巢穴，大陆上流通的高纯度红龙蜕鳞多源于此地险境。'
+    },
+    {
+      id: 'thunder_desert',
+      name: '雷鸣碎石大漠',
+      shortName: '雷鸣碎石大漠',
+      region: '东境静电沙海',
+      x: 795,
+      y: 465,
+      iconType: 'desert_spire',
+      badge: '蓝龙荒漠 · 静电沙海',
+      badgeColor: '#0284c7',
+      summary: '常年雷云压顶的无垠碎石沙漠，沙丘间遍布被天雷熔铸的雷击琉璃尖碑，是蓝龙宗族统御风暴与操演雷霆吐息的传统领空。'
+    },
+    {
+      id: 'miasma_swamp',
+      name: '千瘴沉沼与巨树密林',
+      shortName: '千瘴沉沼·巨树密林',
+      region: '南方古老大泽',
+      x: 375,
+      y: 965,
+      iconType: 'swamp_forest',
+      badge: '黑龙与绿龙的古老大泽',
+      badgeColor: '#15803d',
+      summary: '黑水河向南汇入的浩瀚毒瘴雨林与沉没古国遗迹。酸液泥潭深处潜伏着残忍的黑龙，而遮天菌冠与孢子迷雾中则回荡着绿龙的诡诈低语。'
+    },
+    {
+      id: 'silver_crown',
+      name: '银冠帝国腹地 & 高塔秘法议会',
+      shortName: '银冠帝国·高塔议会',
+      region: '中央人类王畿',
+      x: 500,
+      y: 495,
+      iconType: 'imperial_spire',
+      badge: '人类文明核心 · 大法师高塔网',
+      badgeColor: '#7c2d12',
+      summary: '埃尔多利亚最富庶的中央平原腹地。银冠皇室与高塔秘法议会构筑了连接各行省的奥术高塔网络，边疆法师（包括黑塔莫里克）皆与其有着千丝万缕的渊源。'
+    },
+    {
+      id: 'free_harbors',
+      name: '自由港湾群岛',
+      shortName: '自由港湾群岛',
+      region: '东南沿海商路',
+      x: 785,
+      y: 895,
+      iconType: 'harbor',
+      badge: '海上商路枢纽 · 商会云集',
+      badgeColor: '#92400e',
+      summary: '星罗棋布的自由贸易岛链，扼守黑水河入海口与远洋航线。奇珍异宝、违禁炼金材料与红龙蜕鳞商船皆经由此处溯河北上。'
+    },
+    {
+      id: 'blackwater_portal',
+      name: '黑水河流域（当前战役区）',
+      shortName: '★ 黑水河流域',
+      region: '莫尔维克斯崛起之地',
+      x: 525,
+      y: 750,
+      iconType: 'campaign_portal',
+      isPortal: true,
+      badge: '★ 当前战役区 · 点击进入剧情地图',
+      badgeColor: '#b91c1c',
+      summary: '位于银冠帝国南疆边陲与千瘴沉沼交界处的险要河谷。五色三首真龙莫尔维克斯正于东坡旧采石深坑筑起 4 阶魔力龙巢，伺机席卷整片流域！'
+    }
+  ],
+  local: [
+    {
+      id: 'morvex_lair',
+      name: '旧采石深坑 · 莫尔维克斯 4 阶魔力龙巢',
+      shortName: '旧采石深坑(4阶龙巢)',
+      subLabel: '方圆1里酸雾静电屏蔽场',
+      x: 710,
+      y: 565,
+      iconType: 'dragon_lair',
+      isLair: true,
+      badge: '👑 龙王大本营 · 4 阶觉醒领地',
+      badgeColor: '#b45309',
+      summary: '位于东侧山坡峭壁间的隐秘深坑大本营（宝库已达 4 阶觉醒）。周围笼罩着方圆 1 里的【五色稳压场 & 酸雾静电屏蔽场】，融血检定 +3 且享优势，隔绝奥术窥探。'
+    },
+    {
+      id: 'black_tower',
+      name: '黑塔（莫里克老巢）',
+      shortName: '黑塔(莫里克老巢)',
+      subLabel: '四层尖顶塔 · 高度警戒',
+      x: 395,
+      y: 575,
+      iconType: 'dark_tower',
+      badge: '⚠️ 头号强敌 · 四楼莫里克坐镇',
+      badgeColor: '#dc2626',
+      summary: '矗立于黑水河东岸官道要冲的四层阴森尖顶法师塔。大反派法师【莫里克】常年坐镇四楼；其塔底地下室已于第 8 天被莫尔维克斯潜入洗劫一空。'
+    },
+    {
+      id: 'blackwater_ferry',
+      name: '黑水渡码头',
+      shortName: '黑水渡码头',
+      subLabel: '水下死角 + 南侧芦苇腐泥滩',
+      x: 375,
+      y: 860,
+      iconType: 'ferry_dock',
+      badge: '🔥 战役大捷 · 商队截胡点',
+      badgeColor: '#b91c1c',
+      summary: '位于黑塔南侧约两里、紧靠黑水河航道的木栈渡口。具备极佳的【水下潜伏死角】与【南侧芦苇腐泥滩】掩护地形——第 18 天深夜截胡红龙蜕鳞大捷之地！'
+    },
+    {
+      id: 'river_bend',
+      name: '黑水河湾中游',
+      shortName: '黑水河湾中游',
+      subLabel: '第11天全歼维克托队',
+      x: 345,
+      y: 415,
+      iconType: 'ambush_crossed',
+      badge: '⚔️ 第 11 天大捷 · 伏击古战场',
+      badgeColor: '#7c2d12',
+      summary: '水流湍急的大河湾浅滩。第 11 天莫尔维克斯在此设伏突袭，全歼黑塔高阶学徒【维克托】率领的七人搜捕队，并将维克托遗体带回龙巢以温柔安息防腐封存。'
+    },
+    {
+      id: 'blackwater_swamp',
+      name: '西南部 · 黑水沼泽（原蜥蜴人营地）',
+      shortName: '黑水沼泽(原蜥蜴人营)',
+      subLabel: '已收编 5 名蜥蜴人',
+      x: 220,
+      y: 895,
+      iconType: 'swamp_camp',
+      badge: '🛡️ 已征服领地 · 蜥蜴人卫队',
+      badgeColor: '#15803d',
+      summary: '黑水河西南岸芦苇丛生的深水泥沼。已被莫尔维克斯武力征服，成功收编 5 名擅长水下闭气作战的沼泽蜥蜴人编入龙王军团。'
+    },
+    {
+      id: 'troll_mudpit',
+      name: '腐沼巨魔泥穴',
+      shortName: '腐沼巨魔泥穴',
+      subLabel: '第12天斩杀CR5沼泽巨魔',
+      x: 135,
+      y: 1065,
+      iconType: 'skull_pit',
+      badge: '💀 第 12 天讨伐 · 已肃清',
+      badgeColor: '#4d7c0f',
+      summary: '位于黑水沼泽更西南深处的恶臭腐殖泥穴。第 12 天莫尔维克斯率部深入毒沼，以强酸与烈焰彻底斩杀盘踞于此的 CR 5 独行沼泽巨魔。'
+    },
+    {
+      id: 'rocky_creek',
+      name: '东北部 · 乱石溪谷',
+      shortName: '乱石溪谷',
+      subLabel: '已收编地精与座狼',
+      x: 655,
+      y: 325,
+      iconType: 'ravine_camp',
+      badge: '🐾 已征服领地 · 斥候与狼骑',
+      badgeColor: '#1d4ed8',
+      summary: '东北山麓怪石嶙峋的溪流峡谷。已被莫尔维克斯征服清剿，收编熊地精裂骨、地精部众与高察觉巡猎座狼。'
+    },
+    {
+      id: 'abandoned_watchtower',
+      name: '东北乱石荒坡 · 废弃哨塔',
+      shortName: '废弃哨塔(东北荒坡)',
+      subLabel: '第12天天雷收编食人魔兄弟',
+      x: 825,
+      y: 205,
+      iconType: 'ruined_tower',
+      badge: '⚡ 第 12 天神威 · 碎岩兄弟臣服',
+      badgeColor: '#0284c7',
+      summary: '东北荒坡高地上的坍塌石砌哨塔。第 12 天莫尔维克斯引动风暴神域天雷轰击，以真龙神威震慑并收编“碎岩”食人魔兄弟【大岩】与【独眼】！'
+    },
+    {
+      id: 'cliff_dry_valley',
+      name: '西北方 · 断崖干谷（焦黑蓝龙岩洞）',
+      shortName: '断崖干谷(蓝龙岩洞)',
+      subLabel: '距巢4~5h · 夺取蓝龙副心首级',
+      x: 190,
+      y: 190,
+      iconType: 'lightning_cave',
+      badge: '⚡ 血脉进化圣地 · 距巢4~5小时',
+      badgeColor: '#0369a1',
+      summary: '距旧采石坑龙巢约 4–5 小时脚程的西北险峻裂谷，洞口遍布焦黑雷击痕。莫尔维克斯曾在此猎杀蓝龙雏龙，夺取其雷霆副心与蓝龙首级完成双心三首蜕变。'
+    },
+    {
+      id: 'old_watermill',
+      name: '废弃旧水磨坊',
+      shortName: '废弃旧水磨坊',
+      subLabel: '老巴克遗产交接处',
+      x: 525,
+      y: 510,
+      iconType: 'watermill',
+      badge: '🗝️ 隐秘中转点 · 老巴克遗产',
+      badgeColor: '#78350f',
+      summary: '位于黑水河东侧支流溪畔的破败木石水磨坊，连接河岸官道与东坡采石场。老巴克遗产交接之地，适合作为观察黑塔动向的前哨暗桩。'
+    },
+    {
+      id: 'collapsed_barrow',
+      name: '塌陷大石窖古墓',
+      shortName: '塌陷大石窖古墓',
+      subLabel: '早期探索遗迹',
+      x: 695,
+      y: 805,
+      iconType: 'barrow_tomb',
+      badge: '🏛️ 已探索古迹 · 早期掘金地',
+      badgeColor: '#57534e',
+      summary: '东坡南侧林地间塌陷的古代石砌墓窖。莫尔维克斯早期崛起阶段的探索据点，地形隐蔽幽深。'
+    }
+  ]
 };

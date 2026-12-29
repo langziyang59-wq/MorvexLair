@@ -1,9 +1,10 @@
-const CACHE_NAME = 'morvex-lair-v2';
+const CACHE_NAME = 'morvex-lair-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data.js',
+  './map.js',
   './app.js',
   './manifest.webmanifest',
   './assets/icon.svg'

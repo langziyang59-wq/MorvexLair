@@ -1598,7 +1598,7 @@ button:disabled {
   max-width: 480px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   height: 68px;
 }
 
@@ -1608,16 +1608,17 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: var(--text-muted);
-  font-size: 0.73rem;
+  font-size: 0.69rem;
   font-weight: 600;
   transition: color 0.16s ease;
+  white-space: nowrap;
 }
 
 .nav-tab svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   stroke-width: 1.9;
 }
 
@@ -1629,7 +1630,7 @@ button:disabled {
   content: "";
   position: absolute;
   top: 0;
-  width: 34px;
+  width: 30px;
   height: 3px;
   border-radius: 0 0 4px 4px;
   background: var(--accent);
@@ -1698,6 +1699,8 @@ button:disabled {
 .modal-sheet {
   width: 100%;
   max-width: 480px;
+  max-height: 88dvh;
+  overflow-y: auto;
   background: #181d27;
   border-top: 1px solid var(--border-strong);
   border-radius: 20px 20px 0 0;
@@ -1709,15 +1712,441 @@ button:disabled {
 
 .modal-textarea {
   width: 100%;
-  min-height: 150px;
+  min-height: 120px;
   padding: 10px;
   border-radius: 10px;
   background: var(--bg-inset);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   resize: vertical;
+}
+
+/* ==================== TAB 5: STRATEGIC PARCHMENT MAP ==================== */
+.map-tab-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, #1c222e, #151922);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px;
+}
+
+.layer-capsule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+  background: var(--bg-inset);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.layer-switch-btn {
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.layer-switch-btn.active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(180, 83, 9, 0.22));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+/* Mutual-Exclusion Cartography Mode Toolbar */
+.carto-toolbar {
+  background: linear-gradient(180deg, #1b202b, #151922);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-quartet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.carto-mode-btn {
+  min-height: 44px;
+  border-radius: 9px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+}
+
+.carto-mode-btn.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: var(--hoard-gold);
+  color: var(--hoard-gold);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.carto-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ink-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ink-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  position: relative;
+}
+
+.ink-swatch.active {
+  border-color: #fde68a;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+  transform: scale(1.1);
+}
+
+.stroke-options {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.carto-mini-chip {
+  min-height: 31px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.carto-mini-chip.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--dragon-blue);
+  color: var(--dragon-blue);
+}
+
+.carto-util-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.carto-util-btn {
+  flex: 1;
+  min-height: 34px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.carto-util-btn.on {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.carto-util-btn.danger {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.28);
+}
+
+.map-mode-hint {
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+  text-align: center;
+  padding-top: 2px;
+}
+
+/* Interactive Parchment Viewport Frame */
+.parchment-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 430px;
+  max-height: 68dvh;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #24190e;
+  border: 2px solid #6b4e2e;
+  box-shadow:
+    inset 0 0 28px rgba(28, 17, 7, 0.72),
+    0 14px 32px rgba(0, 0, 0, 0.52);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.parchment-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  transition: opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.parchment-svg.zooming-transition {
+  opacity: 0.15;
+  transform: scale(1.45);
+}
+
+/* Floating HUD Buttons inside Parchment Map */
+.map-hud-topright {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.btn-parchment-return {
+  min-height: 31px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: rgba(34, 23, 13, 0.92);
+  border: 1.5px solid #d4a359;
+  color: #fde68a;
+  font-family: var(--font-serif);
+  font-size: 0.71rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-hud-bottomleft {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  gap: 6px;
+}
+
+.btn-map-token-act {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: rgba(24, 18, 12, 0.88);
+  border: 1px solid rgba(212, 163, 89, 0.6);
+  color: #f8ebd2;
+  font-size: 0.73rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-hud-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.btn-zoom-ctrl {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(24, 18, 12, 0.88);
+  border: 1px solid rgba(212, 163, 89, 0.6);
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-mode-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 12;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(24, 18, 12, 0.84);
+  border: 1px solid rgba(212, 163, 89, 0.45);
+  color: #f3e3c3;
+  font-size: 0.7rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* SVG Interactive Elements & Animations */
+.map-landmark-group {
+  cursor: pointer;
+}
+
+.map-landmark-group:hover .landmark-hover-ring {
+  opacity: 0.9;
+}
+
+@keyframes portalPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  60% {
+    transform: scale(1.28);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.portal-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portalPulse 2.2s infinite ease-out;
+}
+
+.morvex-token-group {
+  cursor: grab;
+  transition: filter 0.14s ease;
+}
+
+.morvex-token-group.dragging {
+  cursor: grabbing;
+}
+
+.map-custom-pin {
+  cursor: pointer;
+}
+
+.map-stroke-hit {
+  cursor: pointer;
+}
+
+/* Classical Parchment Scroll Intelligence Card inside Modal */
+.parchment-scroll-sheet {
+  background: linear-gradient(165deg, #efe0c2 0%, #dfc699 55%, #c9a772 100%);
+  color: #26170a;
+  border: 2px solid #78522a;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: inset 0 0 22px rgba(92, 55, 19, 0.28);
+}
+
+.parchment-scroll-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #231204;
+}
+
+.parchment-scroll-badge {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff7ed;
+}
+
+.parchment-scroll-body {
+  margin: 10px 0;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: #36210e;
+}
+
+.parchment-note-input {
+  width: 100%;
+  min-height: 82px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(255, 249, 237, 0.72);
+  border: 1.5px solid #8c6236;
+  color: #231204;
+  font-size: 0.81rem;
+  resize: vertical;
+}
+
+.pin-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.pin-icon-opt {
+  min-height: 40px;
+  border-radius: 9px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 1.15rem;
+}
+
+.pin-icon-opt.active {
+  border-color: var(--hoard-gold);
+  background: rgba(251, 191, 36, 0.18);
 }
 
 @media (max-width: 360px) {
@@ -1726,5 +2155,8 @@ button:disabled {
   }
   .vitals-duo {
     grid-template-columns: 1fr;
+  }
+  .nav-tab {
+    font-size: 0.64rem;
   }
 }
